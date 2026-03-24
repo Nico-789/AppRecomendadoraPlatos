@@ -28,6 +28,15 @@ class Settings(BaseSettings):
     # =========================
     PLATOS_COLLECTION: str = "platos"
     INGREDIENTES_COLLECTION: str = "ingredientes"
+    USUARIOS_COLLECTION: str = "usuarios"
+    RECETAS_COLLECTION: str = "recetas"
+
+    # =========================
+    # ZEN OPEN CODE (IA)
+    # =========================
+    ZEN_API_KEY: str = ""
+    ZEN_BASE_URL: str = "https://api.openai.com/v1"
+    ZEN_MODEL: str = "gpt-4o-mini"
 
     # =========================
     # IMAGENES

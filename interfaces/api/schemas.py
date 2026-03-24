@@ -1,5 +1,6 @@
 from pydantic import BaseModel, Field
-from typing import List
+from typing import List, Optional
+from datetime import datetime
 
 
 # =========================
@@ -11,6 +12,12 @@ class RecomendarRequest(BaseModel):
         ...,
         example=["pollo", "arroz", "tomate"]
     )
+
+
+class UsuarioRequest(BaseModel):
+    email: str = Field(..., example="usuario@ejemplo.com")
+    nombre: str = Field(..., example="Juan Pérez")
+    contrasena: str = Field(..., example="contrasena_segura")
 
 
 # =========================
@@ -27,6 +34,26 @@ class PlatoRecomendado(BaseModel):
 
     class Config:
         from_attributes = True
+
+
+class IngredienteReceta(BaseModel):
+    nombre: str
+    cantidad: str
+
+
+class RecetaResponse(BaseModel):
+    id: str
+    nombre: str
+    ingredientes: List[IngredienteReceta]
+    pasos: List[str]
+    tiempo_preparacion: str
+
+
+class UsuarioResponse(BaseModel):
+    id: str
+    email: str
+    nombre: str
+    fecha_creacion: Optional[datetime] = None
 
 
 # =========================

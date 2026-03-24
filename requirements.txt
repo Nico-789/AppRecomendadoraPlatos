@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pymongo
+pydantic
+pydantic-settings
+openai
+passlib[bcrypt]
+bcrypt
+python-multipart
