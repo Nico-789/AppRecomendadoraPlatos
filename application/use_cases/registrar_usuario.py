@@ -1,8 +1,11 @@
-from passlib.context import CryptContext
+import hashlib
+import secrets
 
 from infrastructure.repositories.usuario_repository import UsuarioRepository
 
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+
+def _hash_contrasena(contrasena: str, salt: str) -> str:
+    return hashlib.sha256((salt + contrasena).encode()).hexdigest()
 
 
 class RegistrarUsuarioUseCase:
@@ -18,7 +21,7 @@ class RegistrarUsuarioUseCase:
         Args:
             email: Email único del usuario.
             nombre: Nombre del usuario.
-            contrasena: Contraseña en texto plano (se almacena hasheada).
+            contrasena: Contraseña en texto plano (se almacena hasheada con salt).
 
         Returns:
             Diccionario con los datos públicos del usuario creado.
@@ -26,15 +29,14 @@ class RegistrarUsuarioUseCase:
         Raises:
             ValueError: Si el email ya está registrado.
         """
-        # Verificar que el email no esté en uso
         usuario_existente = self.repository.obtener_por_email(email)
         if usuario_existente:
             raise ValueError("El email ya está registrado")
 
-        # Hashear la contraseña antes de guardar
-        contrasena_hash = pwd_context.hash(contrasena)
+        salt = secrets.token_hex(16)
+        hash_value = _hash_contrasena(contrasena, salt)
+        contrasena_hash = f"{salt}${hash_value}"
 
-        # Crear el usuario en la base de datos
         usuario = self.repository.crear({
             "email": email,
             "nombre": nombre,

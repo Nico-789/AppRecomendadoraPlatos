@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Query
 from typing import List
 import interfaces.api.schemas as schemas
 
@@ -9,6 +9,7 @@ from infrastructure.services.zen_service import ZenService
 from application.use_cases.recomendar_platos import RecomendarPlatosUseCase
 from application.use_cases.obtener_plato import ObtenerPlatoUseCase
 from application.use_cases.registrar_usuario import RegistrarUsuarioUseCase
+from application.use_cases.login_usuario import LoginUsuarioUseCase
 from application.use_cases.generar_receta import GenerarRecetaUseCase
 from application.use_cases.obtener_receta import ObtenerRecetaUseCase
 
@@ -24,6 +25,7 @@ zen_service = ZenService()
 recomendar_usecase = RecomendarPlatosUseCase(repo, BASE_URL)
 obtener_plato_usecase = ObtenerPlatoUseCase(repo, BASE_URL)
 registrar_usuario_usecase = RegistrarUsuarioUseCase(usuario_repo)
+login_usuario_usecase = LoginUsuarioUseCase(usuario_repo)
 generar_receta_usecase = GenerarRecetaUseCase(zen_service, recomendacion_repo)
 obtener_receta_usecase = ObtenerRecetaUseCase(recomendacion_repo)
 
@@ -92,6 +94,19 @@ def registrar_usuario(request: schemas.UsuarioRequest):
         raise HTTPException(status_code=400, detail=str(e))
 
 
+@router.post("/login", response_model=schemas.UsuarioResponse)
+def login_usuario(request: schemas.LoginRequest):
+    """Inicia sesión con email y contraseña."""
+    try:
+        usuario = login_usuario_usecase.ejecutar(
+            email=request.email,
+            contrasena=request.contrasena
+        )
+        return usuario
+    except ValueError as e:
+        raise HTTPException(status_code=401, detail=str(e))
+
+
 # =========================
 # RECETAS CON IA
 # =========================
@@ -111,12 +126,17 @@ def recomendar_receta(request: schemas.RecomendarRequest):
         raise HTTPException(status_code=500, detail=f"Error al generar la receta: {str(e)}")
 
 
-@router.get("/recetas/{id}", response_model=schemas.RecetaResponse)
-def obtener_receta(id: str):
-    """Obtiene una receta generada previamente por su ID."""
-    receta = obtener_receta_usecase.ejecutar(id)
+@router.get("/recetas", response_model=List[schemas.RecetaResponse])
+def obtener_receta(ingredientes: List[str] = Query(..., description="Ingredientes a buscar en las recetas")):
+    """Obtiene recetas generadas previamente que contengan los ingredientes indicados."""
+    ingredientes = [i.lower().strip() for i in ingredientes]
 
-    if not receta:
-        raise HTTPException(status_code=404, detail="Receta no encontrada")
+    if not ingredientes:
+        raise HTTPException(status_code=400, detail="Debe proporcionar ingredientes")
 
-    return receta
+    recetas = obtener_receta_usecase.ejecutar(ingredientes)
+
+    if not recetas:
+        raise HTTPException(status_code=404, detail="No se encontraron recetas con esos ingredientes")
+
+    return recetas

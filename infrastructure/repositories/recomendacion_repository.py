@@ -21,6 +21,14 @@ class RecomendacionRepository:
             return None
         return self._map_to_entity(doc)
 
+    def obtener_por_ingredientes(self, ingredientes: list) -> list:
+        """Obtiene recetas cuyos ingredientes_usuario contengan todos los indicados."""
+        ingredientes_normalizados = [i.lower().strip() for i in ingredientes]
+        docs = recetas_collection.find({
+            "ingredientes_usuario": {"$all": ingredientes_normalizados}
+        })
+        return [self._map_to_entity(doc) for doc in docs]
+
     def _map_to_entity(self, doc: dict) -> Recomendacion:
         """Convierte un documento MongoDB en una entidad Recomendacion."""
         ingredientes = [

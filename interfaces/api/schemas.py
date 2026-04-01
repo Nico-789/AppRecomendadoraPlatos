@@ -20,6 +20,11 @@ class UsuarioRequest(BaseModel):
     contrasena: str = Field(..., example="contrasena_segura")
 
 
+class LoginRequest(BaseModel):
+    email: str = Field(..., example="usuario@ejemplo.com")
+    contrasena: str = Field(..., example="contrasena_segura")
+
+
 # =========================
 # RESPONSES
 # =========================

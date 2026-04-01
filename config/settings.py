@@ -1,3 +1,4 @@
+from pydantic import ConfigDict
 from pydantic_settings import BaseSettings
 
 
@@ -34,9 +35,9 @@ class Settings(BaseSettings):
     # =========================
     # ZEN OPEN CODE (IA)
     # =========================
-    ZEN_API_KEY: str = ""
-    ZEN_BASE_URL: str = "https://api.openai.com/v1"
-    ZEN_MODEL: str = "gpt-4o-mini"
+    ZEN_API_KEY: str = "sk-6spKsVYE8eBMBv9ZhxKgBAYPvBWOszo4oPr1EU4InRWLK9wBbelipy7Ast1xKS8G"
+    ZEN_BASE_URL: str = "https://opencode.ai/zen/v1"
+    ZEN_MODEL: str = "big-pickle"
 
     # =========================
     # IMAGENES
@@ -49,8 +50,7 @@ class Settings(BaseSettings):
     # =========================
     CORS_ORIGINS: list[str] = ["*"]
 
-    class Config:
-        env_file = ".env"
+    model_config = ConfigDict(env_file=".env")
 
 
 settings = Settings()

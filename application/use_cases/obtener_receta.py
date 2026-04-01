@@ -2,33 +2,33 @@ from infrastructure.repositories.recomendacion_repository import RecomendacionRe
 
 
 class ObtenerRecetaUseCase:
-    """Caso de uso para obtener una receta generada por su ID."""
+    """Caso de uso para obtener recetas por ingredientes."""
 
     def __init__(self, repository: RecomendacionRepository):
         self.repository = repository
 
-    def ejecutar(self, receta_id: str):
+    def ejecutar(self, ingredientes: list):
         """
-        Obtiene una receta guardada por su ID.
+        Obtiene recetas guardadas que contengan los ingredientes indicados.
 
         Args:
-            receta_id: ID de la receta en MongoDB.
+            ingredientes: Lista de ingredientes a buscar.
 
         Returns:
-            Diccionario con la receta o None si no existe.
+            Lista de diccionarios con las recetas encontradas.
         """
-        recomendacion = self.repository.obtener_por_id(receta_id)
+        recomendaciones = self.repository.obtener_por_ingredientes(ingredientes)
 
-        if not recomendacion:
-            return None
-
-        return {
-            "id": recomendacion.id,
-            "nombre": recomendacion.nombre,
-            "ingredientes": [
-                {"nombre": i.nombre, "cantidad": i.cantidad}
-                for i in recomendacion.ingredientes
-            ],
-            "pasos": recomendacion.pasos,
-            "tiempo_preparacion": recomendacion.tiempo_preparacion
-        }
+        return [
+            {
+                "id": r.id,
+                "nombre": r.nombre,
+                "ingredientes": [
+                    {"nombre": i.nombre, "cantidad": i.cantidad}
+                    for i in r.ingredientes
+                ],
+                "pasos": r.pasos,
+                "tiempo_preparacion": r.tiempo_preparacion
+            }
+            for r in recomendaciones
+        ]
