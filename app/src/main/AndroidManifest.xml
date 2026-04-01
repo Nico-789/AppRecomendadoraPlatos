@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<uses-permission android:name="android.permission.INTERNET"/>
+
+    <application
+        android:usesCleartextTraffic="true"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AppPlatos">
+        <!-- Pantalla de login/registro — es la actividad de inicio -->
+        <activity
+            android:name=".ui.LoginActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.AppPlatos">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Pantalla principal de la app -->
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.AppPlatos" />
+
+        <!-- Pantalla de receta completa generada por IA -->
+        <activity
+            android:name=".ui.RecetaActivity"
+            android:exported="false"
+            android:theme="@style/Theme.AppPlatos" />
+
+        <!-- Lista de platos recomendados según ingredientes -->
+        <activity
+            android:name=".ui.PlatosRecomendadosActivity"
+            android:exported="false"
+            android:theme="@style/Theme.AppPlatos" />
+
+        <!-- Selección de ingredientes (pantalla alternativa) -->
+        <activity
+            android:name=".ui.IngredientesActivity"
+            android:exported="false"
+            android:theme="@style/Theme.AppPlatos" />
+    </application>
+
+</manifest>
