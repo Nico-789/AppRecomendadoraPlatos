@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 *.iml
 .gradle
 /local.properties
@@ -13,3 +14,19 @@
 .externalNativeBuild
 .cxx
 local.properties
+=======
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+*.db
+*.sqlite3
+.DS_Store
+.vscode/
+.idea/
+.env
+>>>>>>> ff9ddfcb7d5a985d5c8e3ef30839ea37ffeda103
